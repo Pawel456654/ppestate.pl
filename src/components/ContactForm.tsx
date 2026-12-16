@@ -4,10 +4,6 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const CONTACT_WEBHOOK_URL =
-  process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL ??
-  "https://hook.eu1.make.com/fbxfvqy9r66hsm4b9whyovsy4k5f1uf4";
-
 const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -89,7 +85,7 @@ export default function ContactForm({
 
     setStatus("sending");
     try {
-      const res = await fetch(CONTACT_WEBHOOK_URL, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
